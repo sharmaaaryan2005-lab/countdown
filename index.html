@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Us ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+      color: #fff;
+      font-family: 'Helvetica Neue', sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 700px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .subtext {
+      font-size: 1rem;
+      opacity: 0.6;
+      margin-bottom: 40px;
+    }
+
+    .timer {
+      font-size: 1.6rem;
+      line-height: 2;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    button {
+      padding: 14px 32px;
+      font-size: 1rem;
+      border-radius: 30px;
+      border: 1px solid white;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: white;
+      color: black;
+    }
+
+    .hidden {
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    .visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>For Aesha</h1>
+  <div class="subtext">every second with you matters</div>
+
+  <div class="timer hidden" id="timer"></div>
+
+  <button id="startBtn" onclick="startTimer()">start</button>
+</div>
+
+<script>
+  // 👉 PUT YOUR ACTUAL DATE HERE
+  const startDate = new Date("2025-02-14T21:30:00");
+
+  let interval;
+
+  function startTimer() {
+    document.getElementById("startBtn").style.display = "none";
+    const timerEl = document.getElementById("timer");
+    timerEl.classList.remove("hidden");
+    timerEl.classList.add("visible");
+
+    interval = setInterval(() => {
+      const now = new Date();
+      let diff = now - startDate;
+
+      let seconds = Math.floor(diff / 1000);
+      let minutes = Math.floor(seconds / 60);
+      let hours = Math.floor(minutes / 60);
+      let days = Math.floor(hours / 24);
+
+      let years = Math.floor(days / 365);
+      days %= 365;
+
+      let months = Math.floor(days / 30);
+      days %= 30;
+
+      hours %= 24;
+      minutes %= 60;
+      seconds %= 60;
+
+      timerEl.innerHTML =
+        `${years} years ${months} months ${days} days<br>` +
+        `${hours} hours ${minutes} minutes ${seconds} seconds`;
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
